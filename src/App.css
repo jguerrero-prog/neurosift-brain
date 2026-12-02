@@ -4,17 +4,17 @@
       --layout-statusbar-height
     );
   block-size: 100dvh;
-  /* "Brain" in the app bar: lowercase letters as tall as the wordmark's (13.25 of 18.8448px; Plex Sans x-height 0.516 em). */
-  --brain-size: calc(13.25px / 0.516);
+  /* "Brain" in the app bar. */
+  --brain-size: 1rem;
   /* Its baseline sits this far down its line-height-1 box (IBM Plex Sans JP). */
   --brain-baseline: 0.854;
 }
 
-/* Centered on the wordmark's lowercase letters. The row's top is "Brain"'s box; the wordmark ends on its baseline. */
+/* Centered on the wordmark's lowercase letters. The row's top is the taller of "Brain"'s box and the wordmark; both end on one baseline. */
 .atlas-app-mark {
   translate: 0
     calc(
-      var(--brain-size) * var(--brain-baseline) - 18.8448px *
+      max(var(--brain-size) * var(--brain-baseline), 18.8448px) - 18.8448px *
         (0.5 - var(--wordmark-letters-drop)) - 50%
     );
 }
