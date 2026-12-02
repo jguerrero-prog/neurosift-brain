@@ -3,6 +3,9 @@ const NEUROSIFT =
   import.meta.env.VITE_NEUROSIFT_URL ?? "https://v3.neurosift.app/";
 const base = NEUROSIFT.endsWith("/") ? NEUROSIFT : `${NEUROSIFT}/`;
 
+/** Neurosift's home page, for the app bar's Back to Neurosift. */
+export const neurosiftHome = base;
+
 /** A dandiset's page in Neurosift: its files, description and views. */
 export const neurosiftDandiset = (dandiset: string) =>
   `${base}dandiset/${dandiset}`;

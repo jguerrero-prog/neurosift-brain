@@ -5,6 +5,9 @@ import { fetchLastUpdated } from "./data/fetchData";
 import { Credits } from "./Credits";
 import { useRoute } from "./route";
 import { Workspace } from "./Workspace";
+import { neurosiftHome } from "./neurosift";
+import { Wordmark } from "./shared/brand/Wordmark";
+import foldMarkSm from "./assets/logo/fold-mark-sm.svg";
 import "./App.css";
 
 const BASE = import.meta.env.BASE_URL;
@@ -43,12 +46,12 @@ export function App() {
     <div className="atlas-app">
       <AppBar
         homeHref={BASE}
-        logo={
-          <img
-            src={`${BASE}neurosift-logo.png`}
-            alt=""
-            className="atlas-app-logo"
-          />
+        logo={<img src={foldMarkSm} alt="" className="atlas-app-mark" />}
+        wordmark={
+          <span className="atlas-wordmark">
+            <Wordmark size="sm" />
+            <span className="atlas-wordmark-product">Brain</span>
+          </span>
         }
         name="Neurosift Brain"
         byline={
@@ -64,6 +67,12 @@ export function App() {
           </>
         }
         actions={[
+          {
+            label: "Back to Neurosift",
+            href: neurosiftHome,
+            icon: "chevron--left",
+            collapses: true,
+          },
           {
             label: "Display",
             icon: "light",
